@@ -88,8 +88,6 @@ res$selection_summary   # TPR, FNR, TNR, FPR
 res$heldout_summary     # check loss and calibration
 ```
 
-Progress is saved about once a minute. If a run stops, repeat the same command to resume it. Raising `n_reps` or adding sample sizes runs only what is missing.
-
 ### Simulation design
 
 For student $i$ and grade $g = 1, 2, 3$, scores follow a longitudinal linear location-log scale (L-LLLS) model:
@@ -112,8 +110,6 @@ $$\mu_{ig} = \alpha + \gamma^g + x_i^\top \gamma, \qquad \sigma_{ig} = \sigma \e
 | Grade- and quantile-specific coefficients | From a decision analysis of the fitted model's quantiles | Estimated directly |
 | Variable selection | Smallest acceptable subset | 95% HPD interval excludes zero |
 | Computation | MCMC (Gibbs with Metropolis and slice steps) | MCMC (blocked Gibbs) |
-
-Both methods use the scores from all grades to estimate the student effect. DA-QR does not use the check loss or an AL likelihood for fitting; the check loss is used only for evaluation.
 
 ### Evaluation
 
